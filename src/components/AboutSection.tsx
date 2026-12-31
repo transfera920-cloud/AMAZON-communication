@@ -1,5 +1,6 @@
 import React, { useMemo } from 'react';
 import { CommunicationPoint } from '../types.ts';
+import seo from '../data/seo.json';
 import { Compass, BookOpen, HelpCircle, MapPin, CheckCircle2, WifiOff } from 'lucide-react';
 
 interface AboutSectionProps {
@@ -53,7 +54,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ points }) => {
           </h2>
         </div>
         <p className="mt-4 text-sm sm:text-base leading-relaxed text-stone-700">
-          「國家公園登山步道・手機通訊點位查詢」是專為台灣登山者與山友打造的行前通訊規劃輔助工具。登山者可在出發前依據目標國家公園、步道系統、步道名稱、清單類別、訊號強度（dBm）與地名關鍵字進行多維度篩選。系統不僅整合了 OpenStreetMap、臺灣通用電子地圖與衛星空照等多元圖資的互動地圖檢視，更清楚標註每一點位之 WGS84 經緯度與台灣常用 TWD97 二度分帶座標，並支援一鍵複製座標至剪貼簿與匯出標準 CSV 試算表，方便山友將關鍵通訊座標匯入 GPS 導航裝置或離線地圖中。
+          登山哪裡有手機訊號？這張通訊點位地圖彙整玉山、雪霸、太魯閣國家公園494筆手機通訊點位，是行前通訊規劃輔助工具。通訊點不是求救保證，通訊責任在領隊、不外包給隊員；全隊開飛航省電，斷的是聯絡，出發前先講好誰開機、誰回報。登山者可在出發前依據目標國家公園、步道系統、步道名稱、清單類別、訊號強度（dBm）與地名關鍵字進行多維度篩選。系統不僅整合了 OpenStreetMap、臺灣通用電子地圖與衛星空照等多元圖資的互動地圖檢視，更清楚標註每一點位之 WGS84 經緯度與台灣常用 TWD97 二度分帶座標，並支援一鍵複製座標至剪貼簿與匯出標準 CSV 試算表，方便山友將關鍵通訊座標匯入 GPS 導航裝置或離線地圖中。
         </p>
       </div>
 
@@ -121,7 +122,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ points }) => {
         </ol>
       </div>
 
-      {/* 4. 常見問題 */}
+      {/* 4. 常見問題（與 FAQPage schema 同源：src/data/seo.json） */}
       <div>
         <div className="flex items-center gap-2 border-b border-stone-200 pb-3">
           <span className="flex h-7 w-7 items-center justify-center rounded-md bg-emerald-700 text-white">
@@ -132,55 +133,15 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ points }) => {
           </h2>
         </div>
         <div className="mt-4 space-y-3">
-          <details className="group rounded-lg border border-stone-200 bg-stone-50 p-4 open:bg-white transition-colors">
-            <summary className="cursor-pointer text-base font-semibold text-stone-900 flex items-center justify-between">
-              <span>什麼是國家公園登山步道手機通訊點位？</span>
-              <span className="ml-2 text-stone-400 group-open:rotate-180 transition-transform">▼</span>
-            </summary>
-            <p className="mt-3 text-sm text-stone-600 leading-relaxed">
-              通訊點位係指經國家公園管理處或電信業者現場巡檢測試，確認在特定地理座標或步道里程標示牌處具備行動通訊訊號（至少能接收 1 格以上微弱訊號或進行簡訊／語音通話）之地點。管理處亦常於步道現場合適開闊處設置「手機通訊點標示牌」，供山友辨識。
-            </p>
-          </details>
-
-          <details className="group rounded-lg border border-stone-200 bg-stone-50 p-4 open:bg-white transition-colors">
-            <summary className="cursor-pointer text-base font-semibold text-stone-900 flex items-center justify-between">
-              <span>TWD97 座標與 WGS84 座標差在哪裡？</span>
-              <span className="ml-2 text-stone-400 group-open:rotate-180 transition-transform">▼</span>
-            </summary>
-            <p className="mt-3 text-sm text-stone-600 leading-relaxed">
-              WGS84 為全球通用之衛星定位座標系統，採用經緯度十進位度表示（如 23.475793, 120.900170），常見於智慧型手機、Google 地圖與各式航行軟體。TWD97 則為台灣官方採用之橫麥卡托二度分帶投影平面直角座標（單位為公尺，包含 X 橫座標與 Y 縱座標），為台灣公部門搜救、紙本地圖網格及專業測量時不可或缺的基準座標。
-            </p>
-          </details>
-
-          <details className="group rounded-lg border border-stone-200 bg-stone-50 p-4 open:bg-white transition-colors">
-            <summary className="cursor-pointer text-base font-semibold text-stone-900 flex items-center justify-between">
-              <span>訊號強度（dBm）數值如何解讀？</span>
-              <span className="ml-2 text-stone-400 group-open:rotate-180 transition-transform">▼</span>
-            </summary>
-            <p className="mt-3 text-sm text-stone-600 leading-relaxed">
-              dBm（毫瓦分貝）是測量行動通訊接收功率強度的物理單位，數值皆為負數。<strong>數值越大（越接近 0）代表訊號強度越佳</strong>。通常高於 -85 dBm 為良好訊號；-90 至 -105 dBm 之間通話或上網基本可用；低於 -115 dBm 則為邊緣微弱訊號，可能僅支援文字簡訊或特定方位才能勉強連線。未標註 dBm 數值之點位係以現場標示牌或巡測紀錄為依據。
-            </p>
-          </details>
-
-          <details className="group rounded-lg border border-stone-200 bg-stone-50 p-4 open:bg-white transition-colors">
-            <summary className="cursor-pointer text-base font-semibold text-stone-900 flex items-center justify-between">
-              <span>資料來源為何？資料會定期更新嗎？</span>
-              <span className="ml-2 text-stone-400 group-open:rotate-180 transition-transform">▼</span>
-            </summary>
-            <p className="mt-3 text-sm text-stone-600 leading-relaxed">
-              本站資料來源為「國家公園通訊點彙整」。實際通訊覆蓋會因各電信業者後續基地台擴建、天候狀況、林木茂密度及地形遮蔽而有所消長。本站持續彙整公開最新測試資訊以優化圖資精確度。
-            </p>
-          </details>
-
-          <details className="group rounded-lg border border-stone-200 bg-stone-50 p-4 open:bg-white transition-colors">
-            <summary className="cursor-pointer text-base font-semibold text-stone-900 flex items-center justify-between">
-              <span>通訊點位是否能作為唯一的山難求救依賴？</span>
-              <span className="ml-2 text-stone-400 group-open:rotate-180 transition-transform">▼</span>
-            </summary>
-            <p className="mt-3 text-sm text-stone-600 leading-relaxed">
-              <strong>絕對不行。</strong>通訊點位資訊僅供行前規劃與通訊備查參考，嚴禁作為唯一的聯絡或求救依賴。高山氣候多變，電信基地台與手機電力在惡劣天候或低溫下可能中斷。山友入山務必備妥雙向衛星通訊設備（如 inReach 等）、傳統實體指北針、紙本地圖，並預先下載離線 GPX 航跡檔案，落實自主安全管理。
-            </p>
-          </details>
+          {seo.faqs.map((f) => (
+            <details key={f.q} className="group rounded-lg border border-stone-200 bg-stone-50 p-4 open:bg-white transition-colors">
+              <summary className="cursor-pointer text-base font-semibold text-stone-900 flex items-center justify-between">
+                <span>{f.q}</span>
+                <span className="ml-2 text-stone-400 group-open:rotate-180 transition-transform">▼</span>
+              </summary>
+              <p className="mt-3 text-sm text-stone-600 leading-relaxed">{f.a}</p>
+            </details>
+          ))}
         </div>
       </div>
 
@@ -198,24 +159,19 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ points }) => {
           深入了解安全登山技術與野外導航核心知識，推薦閱讀亞馬遜國家山岳協會專題指南：
         </p>
         <ul className="mt-4 space-y-2 text-sm sm:text-base">
-          <li>
-            <a
-              href="https://amazon-hike.com/chapter08/"
-              className="text-emerald-800 hover:text-emerald-950 font-medium underline underline-offset-4 decoration-emerald-500/50 hover:decoration-emerald-800 transition-colors"
-            >
-              完整登山離線 GPX 軌跡載入與實務教學指南
-            </a>
-            <span className="text-stone-500 text-xs sm:text-sm ml-2">（學習如何將登山航點與 GPX 匯入手機離線地圖導航）</span>
-          </li>
-          <li>
-            <a
-              href="https://amazon-hike.com/chapter10/"
-              className="text-emerald-800 hover:text-emerald-950 font-medium underline underline-offset-4 decoration-emerald-500/50 hover:decoration-emerald-800 transition-colors"
-            >
-              迷途自保 STOP 原則與山難求救 SOP
-            </a>
-            <span className="text-stone-500 text-xs sm:text-sm ml-2">（山區訊號不穩時的迷途自保與正確報案求援步驟）</span>
-          </li>
+          {[
+            ['https://amazon-hike.com/chapter45/', '無線電與 inReach：登山通訊責任在領隊', '沒人要拿設備時領隊自己拿，飛航省電斷聯絡'],
+            ['https://amazon-hike.com/chapter23/', '登山留守人怎麼約定回報與救援', '定時、有狀況或到營地時回報'],
+            ['https://amazon-hike.com/chapter26/', '登山迷路怎麼辦？迷路求生與定位', '沒訊號時先停下來定位，不要亂走'],
+            ['https://amazon-hike.com/tool12/', '登山沒訊號怎麼求救？通訊距離與求援能力評估', '無線電與 inReach 求援能力怎麼估'],
+          ].map(([href, text, note]) => (
+            <li key={href}>
+              <a href={href} className="text-emerald-800 hover:text-emerald-950 font-medium underline underline-offset-4 decoration-emerald-500/50 hover:decoration-emerald-800 transition-colors">
+                {text}
+              </a>
+              <span className="text-stone-500 text-xs sm:text-sm ml-2">（{note}）</span>
+            </li>
+          ))}
         </ul>
       </div>
 

@@ -39,15 +39,18 @@ export const Header: React.FC = () => {
               <a href="https://amazon-hike.com/tools" className="hover:text-emerald-300 transition-colors">登山工具</a>
             </li>
             <li aria-hidden="true">›</li>
-            <li aria-current="page" className="text-stone-300">手機通訊點位查詢</li>
+            <li aria-current="page" className="text-stone-300">登山哪裡有手機訊號</li>
           </ol>
         </nav>
 
         {/* Page Title */}
         <div className="mt-4 border-t border-stone-800/90 pt-3">
           <h1 className="text-xl font-bold tracking-tight text-white sm:text-2xl md:text-3xl">
-            國家公園登山步道・手機通訊點位查詢
+            登山哪裡有手機訊號？
           </h1>
+          <p className="mt-2 text-sm leading-relaxed text-stone-300">
+            玉山、雪霸、太魯閣通訊點位地圖與座標查詢。通訊點不是求救保證，通訊責任在領隊，出發前先講好誰開機、誰回報。
+          </p>
         </div>
       </div>
     </header>

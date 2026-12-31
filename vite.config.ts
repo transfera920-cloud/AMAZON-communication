@@ -2,7 +2,7 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
 import {defineConfig} from 'vite';
-import {buildSeoBody} from './scripts/seoBody.mjs';
+import {buildSeoBody, buildFaqSchema} from './scripts/seoBody.mjs';
 
 export default defineConfig(() => {
   return {
@@ -17,7 +17,7 @@ export default defineConfig(() => {
       {
         name: 'seo-body',
         transformIndexHtml(html: string) {
-          return html.replace('<!--SEO_BODY-->', () => buildSeoBody(__dirname));
+          return html.replace('<!--SEO_BODY-->', () => buildSeoBody(__dirname)).replace('<!--FAQ_SCHEMA-->', () => buildFaqSchema(__dirname));
         },
       },
     ],
